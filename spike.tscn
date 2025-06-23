@@ -1,0 +1,32 @@
+[gd_scene load_steps=6 format=3 uid="uid://8furcso3taej"]
+
+[ext_resource type="Script" uid="uid://dutd02teyjjc2" path="res://scenes/spike.gd" id="1_7a7y0"]
+[ext_resource type="Texture2D" uid="uid://bigb0m61ja1v6" path="res://assets/spikes/Individual Spike.png" id="1_ml4np"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qgnlr"]
+size = Vector2(18, 7)
+
+[sub_resource type="Animation" id="Animation_3h0bu"]
+resource_name = "spiketrigger"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_yerqc"]
+_data = {
+&"spiketrigger": SubResource("Animation_3h0bu")
+}
+
+[node name="Spike" type="Area2D"]
+script = ExtResource("1_7a7y0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -3.5)
+shape = SubResource("RectangleShape2D_qgnlr")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -4)
+scale = Vector2(1, 0.944444)
+texture = ExtResource("1_ml4np")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_yerqc")
+}

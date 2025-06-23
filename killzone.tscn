@@ -1,0 +1,4 @@
+[gd_scene format=3 uid="uid://blosj7706i72b"]
+
+[node name="killzone" type="Area2D"]
+collision_mask = 2

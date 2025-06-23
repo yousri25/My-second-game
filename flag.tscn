@@ -1,0 +1,74 @@
+[gd_scene load_steps=11 format=3 uid="uid://bv1ewwvsmqta2"]
+
+[ext_resource type="Texture2D" uid="uid://bcw3mi4vx7axy" path="res://assets/Flag.png" id="1_xb080"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oe7jh"]
+atlas = ExtResource("1_xb080")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cw3n7"]
+atlas = ExtResource("1_xb080")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hbaln"]
+atlas = ExtResource("1_xb080")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0cm56"]
+atlas = ExtResource("1_xb080")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4tf68"]
+atlas = ExtResource("1_xb080")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cshk7"]
+atlas = ExtResource("1_xb080")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4o22j"]
+atlas = ExtResource("1_xb080")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qclns"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oe7jh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cw3n7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hbaln")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0cm56")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4tf68")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cshk7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4o22j")
+}],
+"loop": true,
+"name": &"default",
+"speed": 8.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pt1tp"]
+size = Vector2(30, 62)
+
+[node name="Flag" type="Area2D"]
+collision_mask = 2
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_qclns")
+autoplay = "default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-17, -1)
+shape = SubResource("RectangleShape2D_pt1tp")
